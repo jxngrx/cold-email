@@ -1,5 +1,11 @@
 {
   "title": "Cold Email",
   "tagline": "Cold emails and DMs that strangers actually answer.",
-  "tags": ["writing", "outreach", "career"]
+  "tags": [
+    "writing",
+    "outreach",
+    "career"
+  ],
+  "source": "https://github.com/jxngrx/cold-email",
+  "install": "npx skills add jxngrx/cold-email"
 }

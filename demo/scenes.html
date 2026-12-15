@@ -1,0 +1,213 @@
+<!doctype html>
+<!-- Source for this skill's demo images. Render a scene: open scenes.html#1 .. #5 at 1120x700 (see ../../README.md). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#fafafa;--mu:#a3a3a3;--dim:#5c5c5c;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--g1:rgba(255,255,255,.07);--g0:rgba(255,255,255,.03)}
+*{box-sizing:border-box;margin:0}
+body{width:1120px;height:700px;overflow:hidden;background:#050505;color:var(--fg);font:15px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 70% at 30% 0%,#000 20%,transparent 75%);opacity:.6}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);background:radial-gradient(circle,#777,transparent 70%)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.glass{background:linear-gradient(180deg,var(--g1),var(--g0));border:1px solid var(--line);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 80px -30px #000}
+.wrap{position:relative;height:100%;padding:44px 52px;display:flex;flex-direction:column;gap:26px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font:12px "JetBrains Mono",monospace;color:var(--mu)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--fg);box-shadow:0 0 10px var(--fg)}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.035em;font-weight:800;background:linear-gradient(180deg,#fff 40%,#8a8a8a);-webkit-background-clip:text;color:transparent}
+.sub{color:var(--mu);font-size:15px;margin-top:8px;max-width:600px}
+.row{display:flex;gap:20px;flex:1;min-height:0}
+.card{border-radius:18px;padding:22px 24px}
+.lbl{font:11px "JetBrains Mono",monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+.chip{display:inline-flex;align-items:center;gap:6px;font:11.5px "JetBrains Mono",monospace;padding:4px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--mu)}
+.chip.on{background:var(--fg);color:#050505;border-color:var(--fg)}
+/* email window */
+.win{border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#2e2e2e}
+.bar span{margin-left:auto;font:11px "JetBrains Mono",monospace;color:var(--dim)}
+.hdr{padding:12px 22px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;row-gap:6px;font-size:13.5px}
+.hdr b{font-weight:500;color:var(--dim)}
+.mail{padding:18px 22px;font-size:14.5px;color:#d9d9d9;display:flex;flex-direction:column;gap:11px}
+mark{background:none;color:var(--fg);border-bottom:1.5px solid rgba(255,255,255,.55);padding-bottom:1px}
+sup{font:600 10px "JetBrains Mono",monospace;background:var(--fg);color:#050505;border-radius:99px;padding:1px 5px;margin-left:3px;vertical-align:3px}
+.rail{width:300px;display:flex;flex-direction:column;gap:12px}
+.step{border-radius:14px;padding:14px 16px;display:flex;gap:12px}
+.n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--fg);color:#050505;display:grid;place-items:center;font:700 12px "JetBrains Mono",monospace}
+.step b{display:block;font-size:15px}
+.step span{color:var(--mu);font-size:13px}
+/* before / after */
+.col{flex:1;display:flex;flex-direction:column;gap:12px}
+.bad .mail{color:#7a7a7a}
+.bad .mail p{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
+.issues{display:flex;flex-wrap:wrap;gap:8px}
+.x{border-style:dashed}
+/* dm */
+.thread{flex:1;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.who{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#d4d4d4,#4a4a4a);display:grid;place-items:center;font-weight:700;color:#050505}
+.bub{max-width:78%;padding:13px 16px;border-radius:16px;font-size:14.5px}
+.me{align-self:flex-end;background:var(--fg);color:#0a0a0a;border-bottom-right-radius:4px}
+.them{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid var(--line);border-bottom-left-radius:4px}
+.typing{align-self:flex-start;display:flex;gap:5px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.05)}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mu);opacity:.6}
+.meta{font:11px "JetBrains Mono",monospace;color:var(--dim)}
+/* timeline */
+.tl{position:relative;display:flex;gap:18px;flex:1}
+.tl::before{content:"";position:absolute;left:0;right:0;top:19px;height:1px;background:linear-gradient(90deg,var(--line2),var(--line2) 80%,transparent)}
+.ev{flex:1;display:flex;flex-direction:column;gap:14px}
+.pin{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 12px "JetBrains Mono",monospace;position:relative;background:#0b0b0b;border:1px solid var(--line2)}
+.pin.on{background:var(--fg);color:#050505}
+.ev .card{flex:1;display:flex;flex-direction:column;gap:10px}
+.ev h3{font-size:18px;letter-spacing:-.02em}
+.ev p{color:#cfcfcf;font-size:13.5px}
+.q{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:16px;color:var(--fg)}
+/* tracker */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font:11px "JetBrains Mono",monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;text-align:left;padding:0 10px 10px}
+td{padding:9px 10px;border-top:1px solid var(--line);color:#d4d4d4;white-space:nowrap}
+.st{font:11px "JetBrains Mono",monospace;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--mu)}
+.st.call{background:var(--fg);color:#050505;border-color:var(--fg)}
+.st.rep{color:var(--fg);border-color:rgba(255,255,255,.4)}
+.kpis{display:flex;flex-direction:column;gap:10px;width:250px}
+.kpi{border-radius:16px;padding:12px 18px}
+.kpi b{font-size:30px;letter-spacing:-.04em;display:block;line-height:1.1}
+.kpi span{color:var(--mu);font-size:13px}
+.bar2{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--fg)}
+.scene{display:none}
+</style>
+</head>
+<body>
+<div class="blob" style="width:520px;height:520px;top:-220px;left:-140px;opacity:.38"></div>
+<div class="blob" style="width:420px;height:420px;bottom:-200px;right:-120px;opacity:.22"></div>
+
+<!-- 1 · formula -->
+<div class="wrap scene" id="s1">
+  <div class="top"><span class="pill glass"><span class="dot"></span>/cold-email · use case 01</span><span class="chip"><span class="wc" data-for="m1"></span> words · 1 ask</span></div>
+  <div class="row">
+    <div style="flex:1;display:flex;flex-direction:column;gap:18px">
+      <div><h1>Reach a founder<br>with one real reason.</h1><p class="sub">Context, relevance, proof, one small ask. Every claim is one you can defend on a call.</p></div>
+      <div class="win glass" style="flex:1">
+        <div class="bar"><i></i><i></i><i></i><span>draft · not sent</span></div>
+        <div class="hdr"><b>To</b><span>Aarav · Founder, Ledgerkind (sample)</span><b>Subject</b><span>Interested in building with Ledgerkind</span></div>
+        <div class="mail" id="m1">
+          <p>Hi Aarav,</p>
+          <p><mark>I tried Ledgerkind's new invoice scanner this week; snapping a GST bill and getting a ready ledger entry is exactly the friction small shops have.</mark><sup>1</sup></p>
+          <p><mark>I build React Native apps with offline-first sync,</mark><sup>2</sup> and <mark>shipped a finance app that reads bills with OCR and logs expenses by voice in Hindi and English. It's live on the Play Store.</mark><sup>3</sup></p>
+          <p><mark>Are you open to bringing on a mobile developer this quarter?</mark><sup>4</sup> Portfolio and GitHub below.</p>
+          <p style="color:var(--mu)">Sam</p>
+        </div>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="step glass"><span class="n">1</span><div><b>Context</b><span>One concrete thing you noticed about them, not about you.</span></div></div>
+      <div class="step glass"><span class="n">2</span><div><b>Relevance</b><span>Why you fit: skills tied to their product.</span></div></div>
+      <div class="step glass"><span class="n">3</span><div><b>Proof</b><span>One shipped thing they can open. Links, not adjectives.</span></div></div>
+      <div class="step glass"><span class="n">4</span><div><b>Small ask</b><span>One question they can answer in a line.</span></div></div>
+      <div class="card glass" style="margin-top:auto"><div class="lbl">Delivers</div><p style="margin-top:8px;color:var(--mu);font-size:13px">1 draft · 3 subject options · word count · what to personalise. You hit send.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 · review -->
+<div class="wrap scene" id="s2">
+  <div class="top"><span class="pill glass"><span class="dot"></span>/cold-email · use case 02</span><span class="chip">review mode</span></div>
+  <div><h1>Paste your draft. Get the honest edit.</h1><p class="sub">It lists what breaks the rules, then rewrites it in your voice.</p></div>
+  <div class="row">
+    <div class="col bad">
+      <div class="win glass" style="flex:1"><div class="bar"><i></i><i></i><i></i><span>before · <span class="wc" data-for="m2a"></span> words</span></div>
+        <div class="mail" id="m2a">
+          <p>Dear Sir/Madam,</p>
+          <p>I am a highly passionate and hardworking developer with excellent skills in many technologies and I am looking for any opportunity in your esteemed organisation.</p>
+          <p>Please find attached my resume. I would also love a referral, a mentorship call and any internship you may have.</p>
+          <p>Kindly revert at the earliest.</p>
+        </div></div>
+      <div class="issues"><span class="chip x">✕ no observation about them</span><span class="chip x">✕ claims, no proof</span><span class="chip x">✕ three asks</span><span class="chip x">✕ "any opportunity"</span></div>
+    </div>
+    <div class="col">
+      <div class="win glass" style="flex:1"><div class="bar"><i></i><i></i><i></i><span>after · <span class="wc" data-for="m2b"></span> words</span></div>
+        <div class="mail" id="m2b">
+          <p>Hi Meera,</p>
+          <p>Your team's post on cutting Tinfold's checkout to two taps stuck with me; I spent last month on the same problem.</p>
+          <p>I rebuilt a society app's payment flow in React Native and moved settlements to a queue, so failed payments now retry on their own. Repo and a 40-second demo are linked below.</p>
+          <p>Are you still considering candidates for the Mobile Engineer role?</p>
+          <p style="color:var(--mu)">Sam</p>
+        </div></div>
+      <div class="issues"><span class="chip on">✓ specific</span><span class="chip on">✓ one proof</span><span class="chip on">✓ one ask</span><span class="chip on">✓ readable on a phone</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 · dm -->
+<div class="wrap scene" id="s3">
+  <div class="top"><span class="pill glass"><span class="dot"></span>/cold-email · use case 03</span><span class="chip">LinkedIn · X · DM</span></div>
+  <div class="row" style="gap:28px">
+    <div style="width:380px;display:flex;flex-direction:column;gap:18px">
+      <h1>Ask for a referral<br>without the awkward.</h1>
+      <p class="sub">Short enough for a connect note. Confirms the role is open, links the job, asks one clear question.</p>
+      <div class="card glass" style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+        <div class="lbl">Rules it follows</div>
+        <span class="chip">start the conversation before the resume</span>
+        <span class="chip">one project, one result</span>
+        <span class="chip">"would you be comfortable referring me?"</span>
+      </div>
+    </div>
+    <div class="thread glass">
+      <div class="who"><div class="av">P</div><div><b>Priya · Engineer at Quillpath (sample)</b><div class="meta">Messaging · Active now</div></div></div>
+      <div class="meta" style="text-align:center">Tuesday</div>
+      <div class="bub me">Hi Priya, saw Quillpath is hiring a React Native Engineer (link below) and that you're on the mobile team. I shipped a finance app with offline sync and voice entry that's live on Play Store. Would you be comfortable referring me, or is someone else better to ask?</div>
+      <div class="meta" style="align-self:flex-end">Seen</div>
+      <div class="bub them">Thanks for the context, that app looks solid. Send me your resume and I'll put it through this week.</div>
+      <div class="bub me" style="padding:10px 14px">Sending now, thank you! Resume + job link attached.</div>
+      <div class="typing"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 · follow-up -->
+<div class="wrap scene" id="s4">
+  <div class="top"><span class="pill glass"><span class="dot"></span>/cold-email · use case 04</span><span class="chip">follow-up cadence</span></div>
+  <div><h1>Follow up once. Check in once. Move on.</h1><p class="sub">It drafts each touch with a new reason, never "just bumping this".</p></div>
+  <div class="tl">
+    <div class="ev"><div class="pin on">D0</div><div class="card glass"><span class="lbl">First email</span><h3>Interested in building with Ledgerkind</h3><p>Context, relevance, proof, one small ask. Under 150 words.</p><span class="chip" style="margin-top:auto;align-self:flex-start">sent by you</span></div></div>
+    <div class="ev"><div class="pin">D4</div><div class="card glass"><span class="lbl">Follow-up · 3-5 business days</span><h3>Re: Interested in building with Ledgerkind</h3><p class="q">"Saw you launched bulk export yesterday. I added the same to my app last month, happy to share what broke. Still open to a mobile dev?"</p><span class="chip" style="margin-top:auto;align-self:flex-start">new reason, same thread</span></div></div>
+    <div class="ev"><div class="pin">D12</div><div class="card glass"><span class="lbl">Final check-in</span><h3>One line, no pressure</h3><p class="q">"Closing the loop here. If timing changes, I'd love to help."</p><span class="chip" style="margin-top:auto;align-self:flex-start">leave on good terms</span></div></div>
+    <div class="ev"><div class="pin">→</div><div class="card glass" style="border-style:dashed"><span class="lbl">Then</span><h3>Next of your 10</h3><p>Don't hinge on one person. Log it, pick the next researched contact.</p><span class="chip on" style="margin-top:auto;align-self:flex-start">2 / 10 done</span></div></div>
+  </div>
+</div>
+
+<!-- 5 · tracker -->
+<div class="wrap scene" id="s5">
+  <div class="top"><span class="pill glass"><span class="dot"></span>/cold-email · use case 05</span><span class="chip">sample tracker</span></div>
+  <div><h1>Ten researched people,<br>tracked honestly.</h1><p class="sub">It sets up the tracker and computes rates against messages delivered, not sent.</p></div>
+  <div class="row">
+    <div class="card glass" style="flex:1;padding:18px 14px">
+      <table>
+        <tr><th>Person</th><th>Company</th><th>Reason</th><th>Sent</th><th>Follow-up</th><th>Outcome</th></tr>
+        <tr><td>Aarav</td><td>Ledgerkind</td><td>founder · mobile</td><td>Mar 03</td><td>Mar 07</td><td><span class="st call">call booked</span></td></tr>
+        <tr><td>Meera</td><td>Tinfold</td><td>role · RN eng</td><td>Mar 03</td><td>—</td><td><span class="st rep">replied</span></td></tr>
+        <tr><td>Priya</td><td>Quillpath</td><td>referral</td><td>Mar 04</td><td>—</td><td><span class="st call">referred</span></td></tr>
+        <tr><td>Kabir</td><td>Parcelo</td><td>founder · intern</td><td>Mar 04</td><td>Mar 10</td><td><span class="st">no reply</span></td></tr>
+        <tr><td>Nisha</td><td>Kitepay</td><td>freelance idea</td><td>Mar 05</td><td>Mar 11</td><td><span class="st rep">replied</span></td></tr>
+        <tr><td>Dev</td><td>Fernly</td><td>role · full-stack</td><td>Mar 05</td><td>Mar 11</td><td><span class="st">no reply</span></td></tr>
+        <tr><td>Ira</td><td>Brickform</td><td>founder · mobile</td><td>Mar 06</td><td>—</td><td><span class="st">not now</span></td></tr>
+      </table>
+    </div>
+    <div class="kpis">
+      <div class="kpi glass"><span>Reply rate</span><b>5 / 7</b><span class="meta">replies ÷ delivered</span><div class="bar2"><i style="width:71%"></i></div></div>
+      <div class="kpi glass"><span>Positive replies</span><b>4 / 7</b><span class="meta">interested ÷ delivered</span><div class="bar2"><i style="width:57%"></i></div></div>
+      <div class="kpi glass"><span>Outcomes</span><b>2 / 7</b><span class="meta">outcomes ÷ delivered</span><div class="bar2"><i style="width:29%"></i></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const n = (location.hash.slice(1) || "1");
+document.getElementById("s" + n).style.display = "flex";
+for (const w of document.querySelectorAll(".wc")) w.textContent = document.getElementById(w.dataset.for).innerText.replace(/[¹²³⁴0-9]+\n/g," ").split(/\s+/).filter(x => /[a-z]/i.test(x)).length;
+</script>
+</body>
+</html>
